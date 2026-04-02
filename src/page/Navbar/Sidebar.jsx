@@ -1,0 +1,84 @@
+import React from "react";
+import {
+  Home,
+  LayoutDashboard,
+  Bookmark,
+  Activity,
+  Wallet,
+  Landmark,
+  CreditCard,
+  User,
+  LogOut,
+} from "lucide-react";
+import { useNavigate } from "react-router-dom";
+
+import { Button } from "@/components/ui/button";
+import { SheetClose } from "@/components/ui/sheet";
+
+const menu = [
+  { name: "Home", path: "/", icon: <Home className="h-6 w-6" /> },
+  {
+    name: "Portfolio",
+    path: "/portfolio",
+    icon: <LayoutDashboard className="h-6 w-6" />,
+  },
+  {
+    name: "Watchlist",
+    path: "/watchlist",
+    icon: <Bookmark className="h-6 w-6" />,
+  },
+  {
+    name: "Activity",
+    path: "/activity",
+    icon: <Activity className="h-6 w-6" />,
+  },
+  {
+    name: "Wallet",
+    path: "/wallet",
+    icon: <Wallet className="h-6 w-6" />,
+  },
+  {
+    name: "PaymentDetails",
+    path: "/payment-details",
+    icon: <Landmark className="h-6 w-6" />,
+  },
+  {
+    name: "Withdrawal",
+    path: "/withdrawal",
+    icon: <CreditCard className="h-6 w-6" />,
+  },
+  {
+    name: "Profile",
+    path: "/profile",
+    icon: <User className="h-6 w-6" />,
+  },
+  {
+    name: "Logout",
+    path: "/logout",
+    icon: <LogOut className="h-6 w-6" />,
+  },
+];
+
+const Sidebar = () => {
+  const navigate = useNavigate();
+
+  // const handleNavigation = (value)=>
+  return (
+    <div className="mt-10 space-y-5">
+      {menu.map((item, index) => (
+        <SheetClose asChild key={index}>
+          <Button
+            variant="outline"
+            className="flex items-center gap-5 py-6 w-full"
+            onClick={() => navigate(item.path)}
+          >
+            <span className="w-8">{item.icon}</span>
+            <p>{item.name}</p>
+          </Button>
+        </SheetClose>
+      ))}
+    </div>
+  );
+};
+
+export default Sidebar;
